@@ -27,3 +27,4 @@
     -   [How to Model an RPL Pattern](ch05-01-how-to-model-an-rpl-pattern.md)
     -   [How to Test an RPL Pattern](ch05-02-how-to-test-an-rpl-pattern.md)
 
+-   [Pattern Distribution](ch06-00-pattern-distribution.md)
