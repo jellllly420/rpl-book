@@ -18,6 +18,7 @@
     -   [Pattern Items](ch03-04-pattern-items.md)
     -   [Pattern Refinement and Operation](ch03-05-pattern-refinement-and-operation.md)
     -   [Pattern Repetition (TBC)](ch03-06-pattern-repetition.md)
+    -   [Abstract Operations](ch03-07-abstract-operations.md)
 
 -   [Architecture of RPL](ch04-00-architecture-of-rpl.md)
     -   [Workflow](ch04-01-workflow.md)

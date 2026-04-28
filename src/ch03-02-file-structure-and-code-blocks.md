@@ -9,6 +9,7 @@ The core syntax of the DSL is shown as follows:
 
 <block> ::= <patt-block>
           | <util-block>
+          | <ops-block>
           | <diag-block>
 
 <block-list> ::= <block> <block-list> | <empty>
@@ -16,6 +17,8 @@ The core syntax of the DSL is shown as follows:
 <patt-block> ::= `patt' `{' <use-path-list> <rpl-pattern-item-list> `}'
 
 <util-block> ::= `util' `{' <use-path-list> <rpl-pattern-item-list> `}'
+
+<ops-block> ::= `ops' `{' <ops-item-list> `}'
 
 <diag-block> ::= `diag' `{' <diag-block-item-list> `}'
 
@@ -25,7 +28,7 @@ The core syntax of the DSL is shown as follows:
 We can see that:
 
 1. a DSL file begins with a pattern declaration that assigns a name to the detection rule.
-2. Following this declaration, the file is organized into three kinds of code blocks, each of which serves a specific and independent purpose.
+2. Following this declaration, the file is organized into four kinds of code blocks, each of which serves a specific and independent purpose.
 
 ## `patt` block
 
@@ -40,6 +43,10 @@ When a pattern item defines a single Rust item, it is typically a function. Alte
 ## `util` block
 
 The `util` block serves as a space for auxiliary definitions that support the patterns in the `patt` block. While the `patt` items are the public-facing targets for detection, the patterns defined within `util` blocks are private helpers.These can include reusable sub-patterns that would otherwise clutter the primary pattern definitions. This separation allows for more modular and readable rules by isolating the reusable utility logic from the specific code patterns that are being captured.
+
+## `ops` block
+
+The `ops` block declares *abstract operations* — role-typed function signatures (e.g., "a `lock` operation", "an `unlock` operation") parameterized over op-level type meta-variables. The signatures contain no concrete Rust paths; concrete instances are supplied separately via `rpl.toml`. This separation lets a single pattern catch a bug class across every concrete implementation the user wires up. The `ops` block is described in detail in the [Abstract Operations](ch03-07-abstract-operations.md) section.
 
 ## `diag` block
 
